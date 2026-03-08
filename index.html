@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkillMap India — 50+ Skill Roadmaps, Free Forever</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080604;--card:#100d09;--border:#1e1a13;
+  --orange:#FF6B00;--orange-dim:rgba(255,107,0,0.1);--orange-glow:rgba(255,107,0,0.25);
+  --white:#F5F0E8;--muted:#5a5040;--tag:#161210;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,107,0,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,0.025) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+.cursor{width:10px;height:10px;background:var(--orange);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;box-shadow:0 0 10px var(--orange);}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--orange);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;border-bottom:1px solid var(--border);background:rgba(8,6,4,0.93);backdrop-filter:blur(20px);}
+.logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-1px;}
+.logo span{color:var(--orange);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{background:var(--orange);color:white;padding:0.5rem 1.2rem;border-radius:100px;font-size:0.82rem;font-weight:700;border:none;cursor:none;font-family:'Manrope',sans-serif;transition:all 0.2s;}
+.nav-cta:hover{box-shadow:0 0 20px var(--orange-glow);transform:scale(1.05);}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 4rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.6rem;border:1px solid var(--border);padding:0.4rem 1rem;border-radius:100px;font-size:0.73rem;color:var(--muted);margin-bottom:1.8rem;width:fit-content;}
+.badge-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;box-shadow:0 0 6px var(--orange);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,9vw,8rem);font-weight:800;line-height:0.92;letter-spacing:-3px;margin-bottom:2rem;}
+.hero h1 .orange{color:var(--orange);}
+.hero h1 .outline{-webkit-text-stroke:1.5px var(--white);color:transparent;}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;}
+.hero-desc{color:var(--muted);font-size:1rem;max-width:400px;line-height:1.75;}
+.hero-stats{display:flex;gap:2.5rem;}
+.hstat strong{display:block;font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--orange);line-height:1;}
+.hstat span{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.hero-btns{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;}
+.btn-primary{background:var(--orange);color:white;padding:0.85rem 2rem;font-weight:700;font-size:0.9rem;border:none;cursor:none;border-radius:10px;font-family:'Manrope',sans-serif;transition:all 0.2s;}
+.btn-primary:hover{box-shadow:0 0 24px var(--orange-glow);transform:translateY(-2px);}
+.btn-secondary{background:transparent;color:var(--white);padding:0.85rem 2rem;font-weight:600;font-size:0.9rem;border:1px solid var(--border);cursor:none;border-radius:10px;font-family:'Manrope',sans-serif;transition:all 0.2s;}
+.btn-secondary:hover{border-color:var(--orange);}
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:0.75rem 0;background:var(--card);position:relative;z-index:1;}
+.marquee-track{display:flex;gap:2.5rem;animation:marquee 35s linear infinite;white-space:nowrap;}
+.marquee-item{font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);flex-shrink:0;display:flex;align-items:center;gap:0.7rem;}
+.marquee-dot{color:var(--orange);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.section{position:relative;z-index:1;padding:5rem 3rem;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:1rem;}
+.sec-num{font-size:0.7rem;color:var(--orange);letter-spacing:2px;margin-bottom:0.4rem;font-family:'Syne',sans-serif;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.5px;line-height:1;}
+.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.fbtn{background:var(--tag);border:1px solid var(--border);color:var(--muted);padding:0.4rem 1rem;border-radius:100px;font-size:0.76rem;font-weight:600;cursor:none;transition:all 0.2s;font-family:'Manrope',sans-serif;}
+.fbtn:hover,.fbtn.active{background:var(--orange);color:white;border-color:var(--orange);box-shadow:0 0 10px var(--orange-dim);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;cursor:none;transition:all 0.25s;position:relative;overflow:hidden;}
+.skill-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform 0.3s;transform-origin:left;}
+.skill-card:hover{transform:translateY(-4px);border-color:#2a2218;box-shadow:0 12px 32px rgba(0,0,0,0.5);}
+.skill-card:hover::after{transform:scaleX(1);}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;}
+.sc-icon{font-size:2.2rem;}
+.sc-demand{font-size:0.65rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:100px;text-transform:uppercase;letter-spacing:0.5px;}
+.demand-hot{background:rgba(255,107,0,0.12);color:var(--orange);border:1px solid rgba(255,107,0,0.25);}
+.demand-high{background:rgba(255,200,0,0.1);color:#ffc800;border:1px solid rgba(255,200,0,0.2);}
+.demand-stable{background:rgba(0,200,120,0.1);color:#00c878;border:1px solid rgba(0,200,120,0.2);}
+.sc-cat{font-size:0.65rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.35rem;}
+.sc-name{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:0.4rem;letter-spacing:-0.3px;}
+.sc-desc{color:var(--muted);font-size:0.8rem;line-height:1.6;margin-bottom:1rem;}
+.sc-meta{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;}
+.sc-meta-item{font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:0.3rem;}
+.sc-meta-item b{color:var(--white);font-weight:600;}
+.sc-section-title{font-size:0.65rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.5rem;margin-top:0.8rem;}
+.sc-steps{display:flex;flex-direction:column;gap:0;}
+.sc-step{display:flex;align-items:flex-start;gap:0.7rem;padding:0.45rem 0;border-bottom:1px solid var(--border);font-size:0.78rem;color:var(--muted);}
+.sc-step:last-child{border-bottom:none;}
+.step-n{width:20px;height:20px;background:var(--orange);color:white;font-size:0.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:5px;flex-shrink:0;margin-top:1px;}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.4rem;}
+.pros-box{background:rgba(0,200,120,0.05);border:1px solid rgba(0,200,120,0.15);border-radius:8px;padding:0.7rem;}
+.cons-box{background:rgba(255,60,60,0.05);border:1px solid rgba(255,60,60,0.12);border-radius:8px;padding:0.7rem;}
+.pc-label{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.4rem;}
+.pros-box .pc-label{color:#00c878;}
+.cons-box .pc-label{color:#ff4040;}
+.pc-item{font-size:0.72rem;color:var(--muted);padding:0.2rem 0;display:flex;gap:0.4rem;align-items:flex-start;line-height:1.4;}
+.pros-box .pc-item::before{content:'✓';color:#00c878;flex-shrink:0;font-weight:700;}
+.cons-box .pc-item::before{content:'✗';color:#ff4040;flex-shrink:0;font-weight:700;}
+.sc-resources{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.8rem;}
+.sc-res{background:var(--tag);border:1px solid var(--border);color:var(--muted);font-size:0.67rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:5px;}
+.sc-res.free{border-color:rgba(0,200,120,0.3);color:#00c878;background:rgba(0,200,120,0.05);}
+.sc-jobs{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.4rem;}
+.sc-job{background:var(--orange-dim);border:1px solid rgba(255,107,0,0.2);color:var(--orange);font-size:0.67rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:5px;}
+/* TOOLS SECTION */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;transition:all 0.2s;cursor:none;}
+.tool-card:hover{border-color:#2a2218;transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.4);}
+.tool-icon{font-size:2rem;margin-bottom:0.8rem;}
+.tool-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:0.4rem;}
+.tool-desc{color:var(--muted);font-size:0.8rem;line-height:1.6;margin-bottom:1rem;}
+/* SALARY CALC */
+.calc-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:700px;}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.calc-field label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:block;margin-bottom:0.4rem;}
+.calc-select,.calc-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--white);padding:0.7rem 1rem;border-radius:10px;font-family:'Manrope',sans-serif;font-size:0.86rem;outline:none;transition:border-color 0.2s;cursor:none;}
+.calc-select:focus,.calc-input:focus{border-color:var(--orange);}
+.calc-select option{background:var(--bg);}
+.calc-btn{width:100%;background:var(--orange);color:white;border:none;padding:0.85rem;border-radius:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:0.9rem;cursor:none;margin-top:0.5rem;transition:all 0.2s;}
+.calc-btn:hover{box-shadow:0 0 20px var(--orange-glow);}
+.calc-result{display:none;margin-top:1.5rem;padding:1.2rem;border:1px solid rgba(255,107,0,0.2);border-radius:12px;background:var(--orange-dim);}
+.calc-result.show{display:block;}
+.cr-range{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--orange);margin-bottom:0.3rem;}
+.cr-note{color:var(--muted);font-size:0.8rem;line-height:1.6;}
+.cr-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-top:1rem;}
+.cr-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:0.7rem;text-align:center;}
+.cr-item strong{display:block;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--orange);}
+.cr-item span{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;}
+/* COMPARE */
+.compare-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:900px;}
+.compare-selects{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-bottom:1.5rem;}
+.vs-badge{background:var(--orange);color:white;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.9rem;margin:0 auto;}
+.compare-table{display:none;}
+.compare-table.show{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.ct-col{background:var(--bg);padding:1rem;}
+.ct-header{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:1rem;color:var(--orange);}
+.ct-row{padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.8rem;}
+.ct-row:last-child{border-bottom:none;}
+.ct-label{font-size:0.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.2rem;}
+/* TIME CALC */
+.time-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:600px;}
+.time-result{display:none;margin-top:1.2rem;}
+.time-result.show{display:block;}
+.time-bar-wrap{margin:1rem 0;}
+.time-bar-label{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;}
+.time-bar{height:8px;background:var(--border);border-radius:100px;overflow:hidden;}
+.time-bar-fill{height:100%;background:var(--orange);border-radius:100px;transition:width 0.8s ease;box-shadow:0 0 8px var(--orange-glow);}
+.time-finish{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--orange);}
+/* MENTORS */
+.mentors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.mentor-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;cursor:none;transition:all 0.2s;}
+.mentor-card:hover{border-color:#2a2218;transform:translateY(-3px);}
+.mentor-platform{font-size:1.8rem;margin-bottom:0.6rem;}
+.mentor-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:0.2rem;}
+.mentor-type{font-size:0.7rem;color:var(--orange);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.5rem;}
+.mentor-desc{color:var(--muted);font-size:0.78rem;line-height:1.6;margin-bottom:0.8rem;}
+.mentor-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.mentor-tag{background:var(--tag);border:1px solid var(--border);color:var(--muted);font-size:0.65rem;padding:0.15rem 0.5rem;border-radius:4px;}
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:var(--muted);font-size:0.8rem;}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);}
+.footer-logo span{color:var(--orange);}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}.nav-links{display:none;}
+  .hero{padding:6rem 1.5rem 3rem;}.hero h1{letter-spacing:-1.5px;}
+  .section{padding:3rem 1.5rem;}
+  .calc-row{grid-template-columns:1fr;}
+  .compare-selects{grid-template-columns:1fr;}.vs-badge{display:none;}
+  .cr-breakdown{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;text-align:center;padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="logo">Skill<span>Map</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#mentors">Community</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools →</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><div class="badge-dot"></div>50+ Skills · 100% Free · Made for India 🇮🇳</div>
+  <h1>Master Any<br/><span class="orange">Skill.</span><br/><span class="outline">For Free.</span></h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Complete roadmaps, honest pros & cons, salary data, job roles, learning resources and tools — everything an Indian student needs to pick and learn the right skill.</p>
+    <div class="hero-stats">
+      <div class="hstat"><strong>50+</strong><span>Skills</span></div>
+      <div class="hstat"><strong>5+</strong><span>Pros & Cons Each</span></div>
+      <div class="hstat"><strong>₹0</strong><span>Cost</span></div>
+    </div>
+  </div>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Explore All Skills →</button>
+    <button class="btn-secondary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Salary Calculator</button>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<section class="section" id="skills">
+  <div class="section-header">
+    <div class="section-left">
+      <div class="sec-num">01 / SKILL ROADMAPS</div>
+      <div class="sec-title">50+ Skills — Find Yours</div>
+    </div>
+    <div id="skillCount" style="font-size:0.8rem;color:var(--muted);"></div>
+  </div>
+  <div class="filter-bar" id="filterBar"></div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<section class="section" id="tools">
+  <div class="section-header">
+    <div class="section-left">
+      <div class="sec-num">02 / TOOLS</div>
+      <div class="sec-title">Plan Your Learning Journey</div>
+    </div>
+  </div>
+
+  <!-- SALARY CALCULATOR -->
+  <div style="margin-bottom:3rem;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:0.4rem;">💰 Salary Calculator</h3>
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:1.2rem;">Estimate your earning potential based on skill and experience level in India.</p>
+    <div class="calc-wrap">
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Select Skill</label>
+          <select class="calc-select" id="calcSkill"></select>
+        </div>
+        <div class="calc-field">
+          <label>Experience Level</label>
+          <select class="calc-select" id="calcExp">
+            <option value="fresher">Fresher (0–1 yr)</option>
+            <option value="junior">Junior (1–3 yrs)</option>
+            <option value="mid">Mid-Level (3–5 yrs)</option>
+            <option value="senior">Senior (5+ yrs)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Work Type</label>
+          <select class="calc-select" id="calcType">
+            <option value="job">Full-Time Job</option>
+            <option value="freelance">Freelancing</option>
+            <option value="both">Both (Job + Side Income)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>City Tier</label>
+          <select class="calc-select" id="calcCity">
+            <option value="metro">Metro (Mumbai/Delhi/Bangalore)</option>
+            <option value="tier2">Tier 2 (Pune/Hyderabad/Chennai)</option>
+            <option value="tier3">Tier 3 / Remote</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcSalary()">Calculate My Earning Potential →</button>
+      <div class="calc-result" id="calcResult"></div>
+    </div>
+  </div>
+
+  <!-- TIME CALCULATOR -->
+  <div style="margin-bottom:3rem;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:0.4rem;">⏱ Learning Time Calculator</h3>
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:1.2rem;">Find out exactly when you'll be job-ready based on your daily study hours.</p>
+    <div class="time-wrap">
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Skill to Learn</label>
+          <select class="calc-select" id="timeSkill"></select>
+        </div>
+        <div class="calc-field">
+          <label>Hours Per Day</label>
+          <select class="calc-select" id="timeHours">
+            <option value="0.5">30 mins/day</option>
+            <option value="1">1 hour/day</option>
+            <option value="2" selected>2 hours/day</option>
+            <option value="3">3 hours/day</option>
+            <option value="5">5 hours/day</option>
+            <option value="8">8 hours/day (full-time)</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcTime()">Show My Timeline →</button>
+      <div class="time-result" id="timeResult"></div>
+    </div>
+  </div>
+
+  <!-- SKILL COMPARISON -->
+  <div style="margin-bottom:3rem;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:0.4rem;">⚔️ Compare Two Skills</h3>
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:1.2rem;">Can't decide between two skills? Compare them side by side.</p>
+    <div class="compare-wrap">
+      <div class="compare-selects">
+        <div class="calc-field"><label>Skill A</label><select class="calc-select" id="cmpA"></select></div>
+        <div class="vs-badge">VS</div>
+        <div class="calc-field"><label>Skill B</label><select class="calc-select" id="cmpB"></select></div>
+      </div>
+      <button class="calc-btn" onclick="compareSkills()">Compare →</button>
+      <div class="compare-table" id="compareTable"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mentors">
+  <div class="section-header">
+    <div class="section-left">
+      <div class="sec-num">03 / COMMUNITY & MENTORS</div>
+      <div class="sec-title">Learn With Others</div>
+    </div>
+  </div>
+  <div class="mentors-grid" id="mentorsGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-logo">Skill<span>Map</span></div>
+  <div>© 2025 SkillMap India — Made by S.A.R.T</div>
+  <div>Free forever · No signup · 🇮🇳 Built for India</div>
+</footer>
+
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx-5+'px';cursor.style.top=my-5+'px';});
+(function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-17+'px';ring.style.top=ry-17+'px';requestAnimationFrame(animRing);})();
+
+// ===================== SKILLS DATA =====================
+const skills = [
+  // TECH
+  {cat:'tech',icon:'🌐',demand:'demand-hot',demandText:'🔥 Hot',name:'Web Development',desc:'Build websites and web apps. Most in-demand tech skill in India with massive freelancing potential.',time:120,salary:{fresher:[3,6],junior:[5,12],mid:[10,22],senior:[18,45]},freelance:{fresher:[1,3],junior:[3,8],mid:[6,20],senior:[12,40]},jobs:['Frontend Developer','Full Stack Developer','UI Engineer','React Developer','WordPress Dev'],steps:['Learn HTML — structure of webpages','Learn CSS — layouts and styling','Learn JavaScript — interactivity','Learn React or Vue — modern frameworks','Learn Node.js or Django for backend','Build and host 3 real projects','Create GitHub profile and apply'],pros:['Highest job demand in India','Can freelance from day 1 after basics','Huge salary range with experience','Remote work friendly worldwide','Clear learning path from beginner to expert'],cons:['Technologies change fast — constant learning','Competitive market with many developers','Takes 4–6 months before you can earn','Can be mentally exhausting with bugs','Portfolio building takes significant time'],resources:[{n:'freeCodeCamp',f:true},{n:'The Odin Project',f:true},{n:'CS50 Harvard',f:true},{n:'MDN Web Docs',f:true},{n:'Apna College (YouTube)',f:true}],where:'YouTube (Apna College, Code with Harry), freeCodeCamp.org, The Odin Project, CS50 Harvard on edX'},
+  {cat:'tech',icon:'🐍',demand:'demand-hot',demandText:'🔥 Hot',name:'Python Programming',desc:'Most beginner-friendly language. Used in web dev, automation, data science and AI.',time:90,salary:{fresher:[3,7],junior:[5,14],mid:[10,25],senior:[20,50]},freelance:{fresher:[1,3],junior:[3,8],mid:[5,18],senior:[10,35]},jobs:['Python Developer','Backend Engineer','Automation Engineer','Data Analyst','AI/ML Engineer'],steps:['Learn Python syntax — variables, loops, functions','Understand OOP — classes and objects','Build 3 small projects to practice','Choose a direction — web (Flask/Django) or data','Work on a major project end-to-end','Push to GitHub and start applying'],pros:['Easiest first programming language','Used across web, AI, data — extremely versatile','Huge job market and salary','Strong Indian developer community','Tons of completely free resources'],cons:['Slower execution than Java or C++','Not ideal for mobile app development','Easy to learn bad habits if self-taught','Web dev in Python less popular than JavaScript','Library ecosystem can be confusing for beginners'],resources:[{n:'Python.org Docs',f:true},{n:'Automate the Boring Stuff',f:true},{n:'CS50P Harvard',f:true},{n:'Kaggle Learn',f:true},{n:'Code with Harry (YouTube)',f:true}],where:'YouTube (Code with Harry), Python.org official docs, Automate the Boring Stuff (free book), Kaggle Learn, CS50P on edX'},
+  {cat:'tech',icon:'📊',demand:'demand-hot',demandText:'🔥 Hot',name:'Data Science',desc:'Analyze data to find insights. Highest average salary in Indian tech right now.',time:270,salary:{fresher:[5,10],junior:[8,18],mid:[14,30],senior:[25,60]},freelance:{fresher:[2,5],junior:[4,12],mid:[8,25],senior:[15,50]},jobs:['Data Scientist','Data Analyst','Business Intelligence Analyst','ML Engineer','Research Scientist'],steps:['Master Python and basic statistics','Learn Pandas and NumPy for data','Learn visualization — Matplotlib, Seaborn, Tableau','Learn Machine Learning — Scikit-learn','Practice on Kaggle competitions','Build 3 end-to-end analysis projects','Get Google Data Analytics certification (free)'],pros:['Highest paying entry-level tech role in India','Applicable in every industry — finance, health, e-comm','Work with cutting-edge AI and ML tools','Strong global demand and visa sponsorship','Intellectually challenging and rewarding'],cons:['Long learning curve — 6–9 months minimum','Requires strong statistics and math foundation','Confusing ecosystem of too many tools','Entry level roles highly competitive','Domain knowledge also needed for some roles'],resources:[{n:'Kaggle Learn',f:true},{n:'Google Data Analytics Cert',f:true},{n:'fast.ai',f:true},{n:'StatQuest (YouTube)',f:true},{n:'Towards Data Science Blog',f:true}],where:'Kaggle.com (free courses), Google Data Analytics on Coursera (audit free), StatQuest YouTube, fast.ai, Towards Data Science on Medium'},
+  {cat:'tech',icon:'🔒',demand:'demand-high',demandText:'⬆ High',name:'Cybersecurity',desc:'Protect systems from hackers. Massive government and corporate demand across India.',time:300,salary:{fresher:[4,8],junior:[7,15],mid:[12,28],senior:[22,55]},freelance:{fresher:[2,5],junior:[4,12],mid:[8,22],senior:[15,45]},jobs:['Security Analyst','Penetration Tester','SOC Analyst','Bug Bounty Hunter','CISO (senior)'],steps:['Learn networking — TCP/IP, DNS, HTTP, OSI model','Master Linux command line thoroughly','Understand common attacks — SQLi, XSS, phishing','Learn tools — Nmap, Wireshark, Burp Suite','Practice on TryHackMe and HackTheBox (free)','Get CompTIA Security+ or CEH certification','Try bug bounty on HackerOne or Bugcrowd'],pros:['Huge and growing demand in India and globally','Bug bounty can earn dollars even as a student','Government sector has thousands of openings','Ethical hacking is intellectually exciting','Relatively less competition vs web dev'],cons:['Steep learning curve — networking first','Requires consistent hands-on practice','Certification costs can be high (CEH, OSCP)','Always-on nature — breaches happen 24/7','Legal boundaries must be followed strictly'],resources:[{n:'TryHackMe (free tier)',f:true},{n:'OWASP Foundation',f:true},{n:'Cybrary Free Courses',f:true},{n:'HackTheBox Academy',f:true},{n:'NetworkChuck (YouTube)',f:true}],where:'TryHackMe.com (free rooms), HackTheBox Academy, OWASP.org, NetworkChuck on YouTube, Cybrary.it free courses'},
+  {cat:'tech',icon:'📱',demand:'demand-high',demandText:'⬆ High',name:'Android Development',desc:'Build Android apps for India\'s massive 750M+ smartphone user base.',time:210,salary:{fresher:[4,8],junior:[6,14],mid:[12,25],senior:[20,45]},freelance:{fresher:[2,4],junior:[3,10],mid:[6,20],senior:[10,35]},jobs:['Android Developer','Mobile Engineer','Flutter Developer','App Consultant','Indie App Developer'],steps:['Learn Kotlin basics (preferred over Java now)','Understand Android Studio IDE','Build a simple to-do or calculator app','Learn Jetpack Compose for modern UI','Integrate REST APIs and local database (Room)','Publish on Play Store (₹2,500 one-time fee)','Build 3 apps and start freelancing'],pros:['India has the world\'s largest Android user base','Low competition for quality developers','Good freelancing rates for app development','Play Store can generate passive income','Can build solutions for local Indian problems'],cons:['₹2,500 Play Store fee to publish apps','Android fragmentation — many screen sizes','App Store review and policy challenges','Kotlin/Java can be verbose for beginners','Play Store discovery is extremely difficult'],resources:[{n:'Android Developer Docs',f:true},{n:'Kodeco (RayWenderlich)',f:false},{n:'Philipp Lackner YouTube',f:true},{n:'CS193p Stanford',f:true},{n:'Flutter Docs',f:true}],where:'Android Developer Docs (official), Philipp Lackner on YouTube, Flutter.dev documentation, Google Codelabs (free)'},
+  {cat:'tech',icon:'🤖',demand:'demand-hot',demandText:'🔥 Hot',name:'Machine Learning & AI',desc:'Build intelligent systems. ChatGPT, image AI and automation — the future of tech.',time:360,salary:{fresher:[7,15],junior:[12,25],mid:[20,45],senior:[35,100]},freelance:{fresher:[3,8],junior:[6,18],mid:[12,35],senior:[20,80]},jobs:['ML Engineer','AI Researcher','NLP Engineer','Computer Vision Engineer','AI Product Manager'],steps:['Master Python and statistics fundamentals','Learn linear algebra and calculus basics','Study ML algorithms with Scikit-learn','Deep learning with TensorFlow or PyTorch','Specialize in NLP, vision or RL','Publish on Kaggle and GitHub','Contribute to open source AI projects'],pros:['Highest paying tech career globally','India has massive AI investment and hiring','Work on genuinely world-changing problems','Research papers and GitHub portfolio matter more than degrees','Strong visa sponsorship for abroad'],cons:['Very long learning path — 9–12 months minimum','Heavy math requirements (linear algebra, calculus)','Expensive hardware for training models','Research papers can be very hard to understand','Entry roles still require strong coding skills'],resources:[{n:'fast.ai (free)',f:true},{n:'deeplearning.ai',f:false},{n:'Andrej Karpathy Lectures',f:true},{n:'Papers With Code',f:true},{n:'Kaggle Competitions',f:true}],where:'fast.ai (completely free), Andrej Karpathy on YouTube, Papers With Code (paperswithcode.com), Google ML Crash Course (free), Kaggle competitions'},
+  {cat:'tech',icon:'☁️',demand:'demand-hot',demandText:'🔥 Hot',name:'Cloud Computing (AWS/Azure)',desc:'Deploy and manage apps on the cloud. Every major Indian company is migrating to cloud.',time:210,salary:{fresher:[5,10],junior:[8,18],mid:[14,30],senior:[25,65]},freelance:{fresher:[2,5],junior:[4,12],mid:[8,25],senior:[15,50]},jobs:['Cloud Engineer','DevOps Engineer','Site Reliability Engineer','Cloud Architect','Solutions Architect'],steps:['Learn Linux command line first','Understand networking basics','Start with AWS Free Tier (12 months free)','Learn core services — EC2, S3, RDS, Lambda','Get AWS Cloud Practitioner certification (₹7,000)','Learn Docker and Kubernetes basics','Build and deploy a full project on cloud'],pros:['Certification-based — no degree required','AWS/Azure certifications highly respected in India','Good remote work opportunities','Pays very well even at fresher level','High demand with not enough skilled engineers'],cons:['AWS exams cost ₹7,000–₹20,000+','Very wide scope — hard to know where to start','Cloud billing mistakes can be expensive','Constantly evolving services to keep up with','Requires some prior Linux/networking knowledge'],resources:[{n:'AWS Free Tier (12 months)',f:true},{n:'AWS Skill Builder',f:true},{n:'A Cloud Guru (paid)',f:false},{n:'TechWorld with Nana (YouTube)',f:true},{n:'KodeKloud',f:false}],where:'AWS Free Tier at aws.amazon.com, AWS Skill Builder (free courses), TechWorld with Nana on YouTube, Linux Foundation free courses'},
+  {cat:'tech',icon:'🗄️',demand:'demand-high',demandText:'⬆ High',name:'SQL & Databases',desc:'Query and manage data. Required skill for almost every tech and business job.',time:60,salary:{fresher:[3,6],junior:[5,12],mid:[9,20],senior:[15,38]},freelance:{fresher:[1,2],junior:[2,6],mid:[4,15],senior:[8,25]},jobs:['Database Administrator','Data Analyst','Backend Developer','BI Developer','Data Engineer'],steps:['Understand relational database concepts','Learn SQL basics — SELECT, INSERT, UPDATE, DELETE','Learn JOINs, subqueries and aggregations','Learn database design and normalization','Practice on real datasets on Mode or SQLZoo','Learn one database — PostgreSQL or MySQL','Add to resume and apply for analyst roles'],pros:['Quickest high-value tech skill to learn (1–2 months)','Required in almost every tech and data job','Freelance projects available immediately','Foundational skill that supports many careers','Easy to demonstrate with portfolio projects'],cons:['Alone it is not enough for high salaries','NoSQL (MongoDB) also needed for modern dev','Query optimization requires deeper experience','Not creative — can feel repetitive','Limited scope if not combined with other skills'],resources:[{n:'SQLZoo (free)',f:true},{n:'Mode SQL Tutorial (free)',f:true},{n:'PostgreSQL Tutorial (free)',f:true},{n:'Khan Academy SQL',f:true},{n:'LeetCode SQL problems',f:true}],where:'SQLZoo.net (free interactive), Mode Analytics SQL Tutorial (free), PostgreSQL.org tutorials, Khan Academy SQL, W3Schools SQL'},
+  {cat:'tech',icon:'⚙️',demand:'demand-high',demandText:'⬆ High',name:'DevOps & CI/CD',desc:'Automate software deployment. Bridge between developers and operations — well paid.',time:240,salary:{fresher:[5,10],junior:[8,18],mid:[15,32],senior:[28,65]},freelance:{fresher:[2,4],junior:[4,12],mid:[8,25],senior:[15,45]},jobs:['DevOps Engineer','Platform Engineer','SRE','Build Engineer','Infrastructure Engineer'],steps:['Master Linux and Bash scripting','Learn Git and GitHub thoroughly','Learn Docker — containers and images','Learn CI/CD with GitHub Actions (free)','Learn Kubernetes basics','Set up a complete CI/CD pipeline project','Get Docker Certified Associate or CKA'],pros:['Excellent salary even at junior level','Huge demand as companies scale engineering teams','Combines coding with infrastructure — varied work','Remote work very common in DevOps roles','Growing with every company going cloud-native'],cons:['Requires prior software development knowledge','On-call duties — production issues at odd hours','Wide range of tools makes it hard to specialize','Kubernetes has a notoriously steep learning curve','Job titles and responsibilities vary wildly by company'],resources:[{n:'TechWorld with Nana (YouTube)',f:true},{n:'KodeKloud (free starter)',f:true},{n:'Docker Docs (free)',f:true},{n:'GitHub Actions Docs (free)',f:true},{n:'Linux Foundation Courses',f:true}],where:'TechWorld with Nana on YouTube (best free DevOps), Docker Documentation (free), GitHub Actions Documentation (free), KodeKloud free labs'},
+
+  // CREATIVE
+  {cat:'creative',icon:'🎨',demand:'demand-high',demandText:'⬆ High',name:'Graphic Design',desc:'Create logos, posters, social media content and brand identities. Huge freelancing market.',time:90,salary:{fresher:[2,5],junior:[3,8],mid:[6,16],senior:[12,30]},freelance:{fresher:[1,3],junior:[2,8],mid:[5,18],senior:[8,35]},jobs:['Graphic Designer','Brand Designer','Social Media Designer','Print Designer','Creative Director'],steps:['Study design principles — color, type, layout, space','Learn Canva first — free and beginner-friendly','Learn Adobe Photoshop for photo editing','Learn Illustrator for logos and vector art','Build a portfolio of 15 diverse projects','Join Behance, Dribbble and Fiverr','Start with local businesses — offer first project free'],pros:['Low barrier to entry — start with free tools','Fastest skill to start earning from freelancing','High demand from every small business in India','Creative and fulfilling work','Can work remotely for international clients easily'],cons:['Highly competitive and often underpaid in India','Clients frequently undervalue design work','Trend-dependent — style can go out of date','Needs constant portfolio updates','Revision requests can be unlimited and exhausting'],resources:[{n:'Canva Design School',f:true},{n:'Adobe Express Tutorials',f:true},{n:'DesignCourse (YouTube)',f:true},{n:'Dribbble for Inspiration',f:true},{n:'GCFGlobal Design Course',f:true}],where:'Canva.com Design School (free), DesignCourse on YouTube, Behance.net for inspiration, GCFGlobal.org free course, Adobe Free Tutorials'},
+  {cat:'creative',icon:'🎬',demand:'demand-hot',demandText:'🔥 Hot',name:'Video Editing',desc:'Edit YouTube videos, Instagram Reels and brand content. Exploding demand from Indian creators.',time:60,salary:{fresher:[2,5],junior:[3,9],mid:[6,18],senior:[10,30]},freelance:{fresher:[1,3],junior:[2,8],mid:[4,18],senior:[8,35]},jobs:['Video Editor','Content Editor','Motion Graphics Artist','YouTube Editor','Post Production'],steps:['Start with CapCut — free mobile editing','Learn DaVinci Resolve — best free desktop editor','Understand cuts, pacing and transitions','Learn color grading basics','Learn motion graphics with After Effects basics','Create a showreel of your 5 best edits','Reach out to local YouTubers and businesses'],pros:['Very fast to learn — earning in 1–2 months','Massive demand from Indian content creators','Can work from phone initially','Recurring income from regular clients','Good international freelancing rates in USD'],cons:['Requires powerful computer for 4K editing','Creative differences with clients are common','Highly repetitive editing work can be boring','Storage costs — video files are massive','Trend-dependent styles (like transitions) get old fast'],resources:[{n:'DaVinci Resolve Docs',f:true},{n:'CapCut Tutorials (YouTube)',f:true},{n:'Justin Odisho (YouTube)',f:true},{n:'Film Riot (YouTube)',f:true},{n:'Motion Array Blog',f:true}],where:'DaVinci Resolve free download + YouTube tutorials, Justin Odisho on YouTube, Film Riot on YouTube, CapCut free mobile app'},
+  {cat:'creative',icon:'🖼️',demand:'demand-hot',demandText:'🔥 Hot',name:'UI/UX Design',desc:'Design apps and websites people love to use. Best paid creative career in India.',time:180,salary:{fresher:[4,9],junior:[6,15],mid:[12,28],senior:[20,55]},freelance:{fresher:[2,5],junior:[4,12],mid:[8,25],senior:[14,40]},jobs:['UI Designer','UX Researcher','Product Designer','Interaction Designer','Design Lead'],steps:['Learn design thinking and user research methods','Study typography, color theory and grid systems','Master Figma — industry standard, free for students','Learn user journey mapping and wireframing','Build and prototype 3 complete app case studies','Learn usability testing methods','Post on Behance and apply for internships'],pros:['Best paying creative career in India','Equal demand in startups and large companies','Figma is completely free — no cost to start','Design portfolios speak louder than degrees','Growing international freelancing demand'],cons:['Requires understanding of psychology and behavior','Good UX needs real user research — often skipped by students','Competition increasing rapidly in India','Requires both creativity and analytical thinking','Entry-level roles can be underpaid by some startups'],resources:[{n:'Figma (free)',f:true},{n:'Google UX Design Cert',f:false},{n:'Nielsen Norman Group',f:true},{n:'Refactoring UI (book)',f:false},{n:'UX Collective (blog)',f:true}],where:'Figma.com (free), Google UX Design Certificate on Coursera (audit free), Nielsen Norman Group articles (nngroup.com), UX Collective on Medium'},
+  {cat:'creative',icon:'📸',demand:'demand-stable',demandText:'● Stable',name:'Photography',desc:'Capture professional photos for weddings, products and social media. Consistent demand in India.',time:90,salary:{fresher:[1,4],junior:[2,8],mid:[4,15],senior:[8,25]},freelance:{fresher:[0.5,2],junior:[1.5,6],mid:[3,15],senior:[6,25]},jobs:['Wedding Photographer','Product Photographer','Portrait Photographer','Photojournalist','Real Estate Photographer'],steps:['Learn exposure triangle — aperture, shutter speed, ISO','Practice composition rules — rule of thirds, leading lines','Learn Lightroom Mobile for editing (free)','Choose a niche — weddings, food, portraits, events','Build a portfolio on Instagram and Google Business','Charge for local photoshoots and assist established photographers','Register as a business after first 10 clients'],pros:['Can start with a smartphone — no camera needed initially','Indian wedding market is massive and pays well','Freedom to choose clients and schedule','Creative and social work','Multiple income streams — prints, workshops, stock photos'],cons:['Equipment costs are very high (good camera = ₹50,000+)','Weather and lighting dependent work','Physical strain — long event hours standing','Irregular income — seasonal for weddings','Storage and backup for RAW files is expensive'],resources:[{n:'Cambridge in Colour (free)',f:true},{n:'Lightroom Mobile (free)',f:true},{n:'Tony & Chelsea Northrup YouTube',f:true},{n:'500px for Portfolio',f:true},{n:'PHLEARN YouTube',f:true}],where:'Cambridge in Colour at cambridgeincolour.com (free), Lightroom Mobile free app, Tony & Chelsea Northrup on YouTube, PHLEARN on YouTube'},
+  {cat:'creative',icon:'✍️',demand:'demand-high',demandText:'⬆ High',name:'Content Writing',desc:'Write blogs, articles and web copy for brands. Start freelancing immediately after learning.',time:45,salary:{fresher:[1.5,4],junior:[2.5,7],mid:[5,14],senior:[8,25]},freelance:{fresher:[0.5,2],junior:[1.5,5],mid:[3,12],senior:[6,22]},jobs:['Content Writer','Copywriter','SEO Writer','Technical Writer','Content Strategist'],steps:['Study clear writing fundamentals and grammar','Learn SEO basics — keywords, headings, structure','Practice writing 500 words daily for 30 days','Create a blog on Blogger or WordPress (free)','Write 10 sample articles in your chosen niche','Build a portfolio with Clippings.me (free)','Apply on Upwork, Fiverr, LinkedIn and local agencies'],pros:['Fastest skill to start freelancing from (1–2 months)','Work from anywhere with just a laptop','Constant demand from every business with a website','Can specialize in high-paying technical or medical writing','No expensive tools required to start'],cons:['Starting rates are very low — ₹1–3 per word initially','AI tools are creating more competition','Requires constant research for each article','Client feedback and revisions can be frustrating','Building a personal brand takes a long time'],resources:[{n:'Hemingway App (free)',f:true},{n:'Grammarly (free tier)',f:true},{n:'HubSpot Blog Tips',f:true},{n:'Ahrefs Blog (SEO tips)',f:true},{n:'Clippings.me (free portfolio)',f:true}],where:'Hemingway App at hemingwayapp.com (free), Grammarly.com free version, HubSpot Blog for writing tips, Ahrefs blog for SEO writing guidance'},
+  {cat:'creative',icon:'🎵',demand:'demand-stable',demandText:'● Stable',name:'Music Production',desc:'Create beats, songs and soundtracks for YouTube, films, ads and streaming platforms.',time:240,salary:{fresher:[1,4],junior:[2,8],mid:[5,20],senior:[10,50]},freelance:{fresher:[0.5,2],junior:[1,6],mid:[3,20],senior:[8,50]},jobs:['Music Producer','Sound Designer','Composer','Audio Engineer','Film Scorer'],steps:['Learn music theory basics — scales, chords, rhythm','Download FL Studio or LMMS (free) and explore','Understand DAW workflow — tracks, MIDI, mixing','Study sound design and synthesis basics','Learn mixing and mastering fundamentals','Create and upload 10 tracks to SoundCloud (free)','License music on sites like Musicbed or Artlist'],pros:['Creative freedom — make what you love','Passive income from royalties and licensing','Remote work possible from a bedroom studio','Growing Indian OTT and YouTube market for music','Low initial cost with free software like LMMS'],cons:['Very long time to get good — years not months','Extremely competitive global market','Equipment costs can become very high','Streaming pays very little per play','Irregular income — hard to predict earnings'],resources:[{n:'LMMS (free DAW)',f:true},{n:'Andrew Huang YouTube',f:true},{n:'Produce Like A Pro YouTube',f:true},{n:'Music Theory.net (free)',f:true},{n:'SoundCloud (free upload)',f:true}],where:'LMMS free download at lmms.io, Andrew Huang on YouTube, Music Theory.net for theory, SoundCloud for publishing, FL Studio free trial'},
+
+  // BUSINESS
+  {cat:'business',icon:'📣',demand:'demand-hot',demandText:'🔥 Hot',name:'Digital Marketing',desc:'Market products online through SEO, ads and social media. Needed by every business.',time:120,salary:{fresher:[2.5,5],junior:[4,10],mid:[7,20],senior:[14,40]},freelance:{fresher:[1,3],junior:[2,8],mid:[5,18],senior:[10,35]},jobs:['Digital Marketer','SEO Specialist','Social Media Manager','PPC Specialist','Growth Hacker'],steps:['Learn SEO — on-page, off-page, technical','Learn Social Media Marketing — Meta, LinkedIn, Instagram','Learn Google Ads and Meta Ads basics','Learn email marketing with Mailchimp (free)','Get Google Digital Garage certificate (free, 40 hrs)','Manage social media for a local business for free first','Build a case study showing real results'],pros:['Google certification is free and respected by employers','Every business needs digital marketing today','Freelancing income possible from 3 months','Can start practising on your own brand/blog','Works well combined with any other creative skill'],cons:['Results take time — hard to show immediate impact','Platform algorithms change constantly','ROI is hard to measure and explain to clients','Ad spend required to really learn paid marketing','Many self-proclaimed experts creating competition'],resources:[{n:'Google Digital Garage (free cert)',f:true},{n:'HubSpot Academy (free)',f:true},{n:'Neil Patel Blog (free)',f:true},{n:'Semrush Academy (free)',f:true},{n:'Ahrefs YouTube (free)',f:true}],where:'Google Digital Garage at learndigital.withgoogle.com (free certificate), HubSpot Academy at academy.hubspot.com (free), Neil Patel blog at neilpatel.com'},
+  {cat:'business',icon:'💰',demand:'demand-stable',demandText:'● Stable',name:'Freelancing',desc:'Work for multiple clients independently. Start earning as a student with any skill.',time:45,salary:{fresher:[1,5],junior:[3,12],mid:[6,25],senior:[12,60]},freelance:{fresher:[1,5],junior:[3,12],mid:[6,25],senior:[12,60]},jobs:['Freelance Designer','Freelance Developer','Freelance Writer','Freelance Marketer','Independent Consultant'],steps:['Pick one specific skill to offer first','Create optimized profiles on Fiverr and Upwork (both free)','Write compelling service descriptions with keywords','Set low starting prices to collect reviews','Deliver first 5 orders with exceptional quality','Raise rates by 20% after every 10 positive reviews','Build direct client relationships for higher pay'],pros:['Start with any skill you already have','No degree or experience required to start','Earn in USD from international clients','Complete control over your schedule and rates','Can be done alongside college with no conflict'],cons:['Very slow start — first month usually earns nothing','Platform fees are 20% on Fiverr and Upwork','No fixed income — payments are irregular','You handle everything — marketing, accounts, delivery','Scope creep — clients asking for more than agreed'],resources:[{n:'Fiverr (free to join)',f:true},{n:'Upwork (free to join)',f:true},{n:'Freelancer.com',f:true},{n:'Toptal Blog (tips)',f:true},{n:'Freelance to Freedom Podcast',f:true}],where:'Fiverr.com and Upwork.com (both free to join), LinkedIn for direct clients, Toptal Blog for freelancing tips, Freelance subreddit on Reddit'},
+  {cat:'business',icon:'📈',demand:'demand-stable',demandText:'● Stable',name:'Stock Market & Investing',desc:'Understand stocks, mutual funds and SIPs. Essential financial knowledge for every young Indian.',time:60,salary:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},freelance:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},jobs:['SEBI Registered Advisor','Equity Research Analyst','Portfolio Manager','Financial Planner','Mutual Fund Distributor'],steps:['Learn how NSE and BSE work — Varsity by Zerodha (free)','Understand mutual funds and SIPs — start ₹500/month','Learn to read basic balance sheets and P&L','Study Warren Buffett and Peter Lynch principles','Open a Demat account — Zerodha or Groww (free)','Start with index funds — most beginner-safe','Track portfolio for 1 year and learn from experience'],pros:['Varsity by Zerodha is completely free and excellent','Passive income through dividends and growth','Knowledge protects you from scams forever','SEBI certification opens a professional career','Compound interest is extremely powerful over time'],cons:['Capital required — you need money to invest','Short-term market is unpredictable — can lose money','Emotional decision-making leads to big losses','Requires years of patience for real returns','SEBI exams needed for professional advisory career'],resources:[{n:'Varsity by Zerodha (free)',f:true},{n:'SEBI Investor Education',f:true},{n:'Groww Learn Section',f:true},{n:'Investopedia (free)',f:true},{n:'Pranjal Kamra YouTube',f:true}],where:'Zerodha Varsity at zerodha.com/varsity (completely free), Groww.in Learn section, Investopedia.com, Pranjal Kamra on YouTube'},
+  {cat:'business',icon:'🚀',demand:'demand-hot',demandText:'🔥 Hot',name:'Entrepreneurship & Startups',desc:'Build a product or service from scratch. India has the world\'s third largest startup ecosystem.',time:0,salary:{fresher:[0,5],junior:[2,20],mid:[5,100],senior:[10,999]},freelance:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},jobs:['Founder/Co-Founder','Product Manager','Business Development','Startup Consultant','VC Analyst'],steps:['Read Zero to One by Peter Thiel and The Lean Startup','Identify a real problem in your city or college','Validate the idea — talk to 20 potential customers first','Build the smallest possible version (MVP)','Launch and get your first 10 paying customers','Apply to NASSCOM 10000 Startups or Startup India','Seek mentors from IIM, IIT alumni networks'],pros:['Unlimited income ceiling — no salary cap','Build something that impacts millions of people','India has excellent government startup support (Startup India)','Develop skills across every domain simultaneously','College is the best time to take risks and experiment'],cons:['90% of startups fail within 3 years','Very irregular and often zero income early on','Extremely stressful — mentally and physically draining','Requires co-founder, team building and fundraising','Family pressure in India against entrepreneurship is real'],resources:[{n:'Startup India Portal (free)',f:true},{n:'YC Startup Library (free)',f:true},{n:'NASSCOM 10000 Startups',f:true},{n:'iSPIRT Resources (free)',f:true},{n:'Shark Tank India (watch)',f:true}],where:'Startup India at startupindia.gov.in (free registration), YC Startup Library at ycombinator.com/library (free), NASSCOM Startups program'},
+  {cat:'business',icon:'📦',demand:'demand-high',demandText:'⬆ High',name:'E-Commerce & Dropshipping',desc:'Sell products online through Amazon, Flipkart or your own store without holding inventory.',time:45,salary:{fresher:[1,5],junior:[3,15],mid:[6,40],senior:[12,100]},freelance:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},jobs:['E-Commerce Entrepreneur','Amazon Seller','Meesho Reseller','Shopify Store Owner','Category Manager'],steps:['Research profitable product niches on Amazon India','Start with Meesho reselling — zero investment (free app)','Learn product photography basics','Register as Amazon or Flipkart seller (free)','Learn Facebook and Instagram ads for your store','Optimize listings for search (Amazon SEO)','Scale with Shopify + Meta Ads for higher margins'],pros:['Can start with zero investment via Meesho reselling','Passive income potential once store is set up','No office or staff needed to start','Government ODOP scheme supports local product sellers','Scales well with advertising and brand building'],cons:['Very competitive — price wars reduce margins','Amazon/Flipkart take 15–40% commission','Customer returns and refunds are very common','Inventory risk if you hold stock','Requires constant monitoring and customer service'],resources:[{n:'Meesho App (free)',f:true},{n:'Amazon Seller Central',f:true},{n:'Flipkart Seller Hub',f:true},{n:'Shopify Learn (free)',f:true},{n:'Jungle Scout Blog',f:true}],where:'Meesho.com app (free reselling), Amazon Seller Central (free to register), Shopify.com/learn (free tutorials), Flipkart Seller Hub'},
+  {cat:'business',icon:'🗣️',demand:'demand-high',demandText:'⬆ High',name:'Public Speaking',desc:'Communicate confidently in front of any audience. Multiplies the value of every other skill you have.',time:120,salary:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},freelance:{fresher:[0.5,2],junior:[1,5],mid:[3,15],senior:[8,50]},jobs:['Corporate Trainer','Motivational Speaker','Emcee/Host','Communication Coach','YouTube/Podcast Host'],steps:['Join Toastmasters India — free or very low cost local clubs','Watch 10 TED Talks and study their structure','Record yourself speaking for 2 minutes daily','Volunteer to present in class or college events','Practice storytelling — learn the STAR method','Apply to speak at college fests and local events','Build a YouTube channel or podcast to practice publicly'],pros:['Multiplies the value and impact of every other skill','Improves confidence in all areas of life','Corporate trainers earn ₹15,000–₹1L per session','Can start practicing today for free','Opens doors to leadership roles faster'],cons:['Speaking anxiety is very real and takes time to overcome','Takes consistent practice over months to see real change','Hard to monetize until you have reputation and experience','Freelance gigs are inconsistent initially','Building audience requires significant patience'],resources:[{n:'Toastmasters India (free clubs)',f:true},{n:'TED Talks (free)',f:true},{n:'Conor Neill YouTube (free)',f:true},{n:'Speak for Yourself Podcast',f:true},{n:'Vinh Giang YouTube (free)',f:true}],where:'Toastmasters.org to find free local clubs in India, TED.com for talk examples, Conor Neill on YouTube, Vinh Giang on YouTube'},
+
+  // LANGUAGE
+  {cat:'language',icon:'🇬🇧',demand:'demand-high',demandText:'⬆ High',name:'English Communication',desc:'Strong English opens doors to better jobs, higher salaries and global opportunities.',time:150,salary:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},freelance:{fresher:[0,0],junior:[0,0],mid:[0,0],senior:[0,0]},jobs:['Opens Every Career','BPO/KPO Roles','Content Creator','International Sales','Teaching English'],steps:['Watch English YouTube and Netflix with subtitles daily','Read 1 BBC or Hindu English article every morning','Speak 10 minutes of English to yourself daily — record it','Practice with a language exchange partner (HelloTalk app — free)','Write a diary entry in English every night','Take IELTS or TOEFL when ready for international opportunities','Join a Toastmasters club to practice public speaking'],pros:['Increases starting salary by 20–50% in most fields','Required for international jobs and higher studies','Improves confidence in interviews and meetings','Opens access to global knowledge and resources','Works with every other skill to maximize its value'],cons:['English privilege in India is a real social issue','Takes months of daily consistent practice','Accent bias exists — unfair but real in some environments','Can feel embarrassing to practice publicly at first','Regional languages often better for local markets'],resources:[{n:'BBC Learning English (free)',f:true},{n:'Duolingo (free)',f:true},{n:'HelloTalk (free)',f:true},{n:'TED Talks (free)',f:true},{n:'ELSA Speak App (free tier)',f:true}],where:'BBC Learning English at bbc.co.uk/learningenglish (free), Duolingo app (free), HelloTalk app for conversation partners, ELSA Speak for pronunciation'},
+  {cat:'language',icon:'🇯🇵',demand:'demand-high',demandText:'⬆ High',name:'Japanese Language',desc:'Japan actively recruits Indian IT engineers and professionals. High salaries in yen.',time:480,salary:{fresher:[8,18],junior:[15,30],mid:[25,60],senior:[40,100]},freelance:{fresher:[2,6],junior:[4,14],mid:[8,30],senior:[15,60]},jobs:['Software Engineer in Japan','JLPT N2/N1 Translator','Japanese Language Teacher','Export/Import Business','Anime/Gaming Industry'],steps:['Learn Hiragana in 1 week — 46 characters','Learn Katakana in 1 week — 46 characters','Start JLPT N5 grammar with Tae Kim (free)','Build vocabulary using Anki flashcards (free)','Watch anime with Japanese subtitles daily','Find language partner on HelloTalk (free)','Target JLPT N4 for basic job eligibility in Japan'],pros:['Japan IT Engineering Visa actively recruits Indians','Salary in Japan at entry level beats most Indian salaries','Very few Indians speak Japanese — low competition','Cultural knowledge highly valued by Japanese companies','Anime and game industry jobs available'],cons:['Very long learning path — 1.5 to 2 years minimum to N4','3 scripts to learn — Hiragana, Katakana and Kanji','JLPT exam registration in India is limited to a few cities','Cultural adjustment in Japan is significant','Japanese job applications require very specific etiquette'],resources:[{n:'Tae Kim Guide (free)',f:true},{n:'Anki (free)',f:true},{n:'NHK Web Easy (free)',f:true},{n:'WaniKani (free starter)',f:true},{n:'JapanesePod101',f:false}],where:'Tae Kim Grammar Guide at guidetojapanese.org (free), Anki free app, NHK Web Easy at www3.nhk.or.jp/news/easy (free news in easy Japanese)'},
+  {cat:'language',icon:'🇩🇪',demand:'demand-stable',demandText:'● Stable',name:'German Language',desc:'Germany is Europe\'s largest economy and actively recruits skilled Indian workers under new immigration laws.',time:360,salary:{fresher:[15,28],junior:[22,45],mid:[35,70],senior:[55,100]},freelance:{fresher:[2,6],junior:[4,15],mid:[8,30],senior:[14,55]},jobs:['Engineer in Germany','German Language Teacher','Translator','Export Business','Study Abroad'],steps:['Learn German alphabet and pronunciation (1 week)','Start A1 level with Deutsche Welle (free)','Use Duolingo for daily vocabulary (free)','Get a German language tutor for speaking (optional)','Target B1 level for work permit eligibility','Register for Goethe Institut exam in India','Consider Masters in Germany — mostly free tuition'],pros:['Germany\'s Skilled Worker Immigration Act actively needs Indians','Free university education in Germany up to Masters','B1 certification enough for many trade and care jobs','German-speaking jobs in India at MNCs pay premium','Deutsche Welle provides free excellent content'],cons:['Grammar is complex — three genders for nouns','Takes 1–1.5 years to reach B1 work level','Goethe exam fees in India are ₹8,000–₹15,000','German culture is very different from India','Cold weather and social isolation initial challenges'],resources:[{n:'Deutsche Welle Free (A1–B1)',f:true},{n:'Duolingo German (free)',f:true},{n:'Learn German with Anja YouTube',f:true},{n:'Goethe Institut India',f:false},{n:'Easy German YouTube',f:true}],where:'Deutsche Welle at dw.com/en/learn-german (completely free A1-B1), Duolingo app, Easy German on YouTube, Learn German with Anja on YouTube'},
+
+  // HEALTH & WELLNESS
+  {cat:'health',icon:'🧘',demand:'demand-hot',demandText:'🔥 Hot',name:'Yoga & Fitness Instruction',desc:'Become a certified yoga or fitness instructor. Growing wellness industry in India and globally.',time:90,salary:{fresher:[1.5,4],junior:[2.5,8],mid:[5,18],senior:[10,40]},freelance:{fresher:[0.5,2],junior:[1,5],mid:[3,15],senior:[6,30]},jobs:['Yoga Instructor','Personal Trainer','Online Fitness Coach','Corporate Wellness Trainer','Retreat Facilitator'],steps:['Practice yoga or fitness consistently for 6 months yourself','Take Yoga Alliance certified 200-hour TTC course (₹15,000–₹50,000 in India)','Learn anatomy basics for safe teaching','Start teaching family and friends for free','Launch a YouTube channel or Instagram page','Offer online classes via Zoom or Google Meet (free)','List on UrbanClap/UrbanPro to find local clients'],pros:['Indian yoga instructors highly respected globally','Can teach online to international students and earn in USD','Morning/evening schedule works alongside other jobs','Growing corporate wellness demand in India','Retirement-proof — can teach into old age'],cons:['Certification can cost ₹15,000–₹80,000','Very saturated online market — need strong differentiation','Income is inconsistent for freelance instructors','Physical wear on body over decades of teaching','Online competition from free YouTube content'],resources:[{n:'Yoga with Adriene (YouTube)',f:true},{n:'Yoga Alliance India',f:false},{n:'Fitness Blender (YouTube)',f:true},{n:'Dr. Yogi Vikashananda YouTube',f:true},{n:'UrbanPro for Teaching Jobs',f:true}],where:'Yoga Alliance India for certification info, Yoga with Adriene on YouTube for practice, Fitness Blender on YouTube, UrbanPro.com for teaching jobs'},
+  {cat:'health',icon:'🍎',demand:'demand-high',demandText:'⬆ High',name:'Nutrition & Dietetics',desc:'Help people eat better and live healthier. India faces massive lifestyle disease epidemic creating huge demand.',time:180,salary:{fresher:[2,5],junior:[3,9],mid:[6,18],senior:[12,35]},freelance:{fresher:[1,3],junior:[2,7],mid:[4,16],senior:[8,35]},jobs:['Dietitian','Nutrition Coach','Sports Nutritionist','Hospital Dietitian','Wellness Blogger'],steps:['Read foundational nutrition — proteins, carbs, fats, micros','Study ICMR India dietary guidelines (free PDF)','Learn about specific conditions — diabetes, PCOS, thyroid','Take a certified nutrition course — IGNOU or NIN India','Start an Instagram page sharing real nutrition tips','Offer free consultations for first 10 clients','Register with Indian Dietetics Association'],pros:['Genuine demand — India has 77 million diabetics','Can work from home as an online consultant','Growing health-conscious middle class in India','Combines science with genuine human impact','Can earn well per consultation — ₹500–₹5,000'],cons:['BSc Dietetics required for hospital jobs in India','Online space full of misinformation makes trust hard','Requires constant updating with latest research','Building clientele takes time and word of mouth','Regulated profession — legal risks if advice causes harm'],resources:[{n:'ICMR Dietary Guidelines (free)',f:true},{n:'Examine.com (free)',f:true},{n:'NIN India Resources',f:true},{n:'Dr. Shikha Sharma YouTube',f:true},{n:'IGNOU Nutrition Courses',f:false}],where:'ICMR dietary guidelines free at icmr.nic.in, Examine.com for evidence-based nutrition (free), NIN India at nin.res.in (free resources)'},
+
+  // EDUCATION
+  {cat:'education',icon:'👨‍🏫',demand:'demand-high',demandText:'⬆ High',name:'Online Teaching & Tutoring',desc:'Teach what you know to students worldwide. Growing market with every student having a smartphone.',time:30,salary:{fresher:[1,4],junior:[2,8],mid:[4,16],senior:[8,35]},freelance:{fresher:[0.5,2],junior:[1,5],mid:[3,14],senior:[6,28]},jobs:['Online Tutor','Course Creator','YouTube Educator','EdTech Content Creator','Academic Coach'],steps:['Choose your strong subject — academics, skill, hobby','Create a YouTube channel or join Unacademy Educator Program (free)','Record your first 5 videos with just a phone','Join UrbanPro, Vedantu or Tutor.com as a tutor','Build a reputation with consistent content for 3 months','Create a Udemy course (free to publish, they take 50%)','Build direct student base and charge higher rates'],pros:['Start today with just a phone and knowledge you already have','Passive income from recorded courses sold forever','Unacademy and Vedantu pay educators well','Very flexible hours — teach at your own schedule','Teaching deepens your own understanding of the subject'],cons:['Takes months to build an audience and income','Very crowded in popular subjects like JEE and NEET','Udemy takes 50% and frequently discounts courses','Video quality and production matters more over time','Inconsistent student engagement can be frustrating'],resources:[{n:'Unacademy Educator Program',f:true},{n:'Udemy (free to publish)',f:true},{n:'UrbanPro (free profile)',f:true},{n:'OBS Studio (free recording)',f:true},{n:'Canva for Thumbnails (free)',f:true}],where:'Unacademy.com educator program (free), Udemy.com (free to create and publish), UrbanPro.com free tutor profile, OBS Studio for free screen recording'},
+];
+
+// ===================== COMMUNITY / MENTORS =====================
+const mentors = [
+  {icon:'💬',name:'Reddit India Communities',type:'Free Online Community',desc:'r/india, r/developersIndia, r/cscareerquestions — thousands of active Indian developers sharing advice, job posts and code help daily.',tags:['Tech','Career','Free']},
+  {icon:'💼',name:'LinkedIn',type:'Professional Network',desc:'Connect with Indian professionals, join skill-based groups, follow company pages for job alerts and message professionals for informational interviews.',tags:['All Skills','Jobs','Networking']},
+  {icon:'🎤',name:'Toastmasters India',type:'Speaking & Leadership',desc:'Free or very low cost local clubs across India for public speaking, leadership and communication practice. Weekly meetings in most cities.',tags:['Communication','Leadership','Free']},
+  {icon:'👩‍💻',name:'GirlScript India',type:'Tech Community',desc:'Free open source community for students — especially welcoming for women in tech. Great mentorship, events and contribution opportunities.',tags:['Tech','Open Source','Students']},
+  {icon:'🏆',name:'HackerEarth & HackerRank',type:'Coding Practice Platform',desc:'Practice coding problems, participate in hackathons, get hired through coding challenges. Many Indian companies use these for hiring.',tags:['Coding','Hiring','Free']},
+  {icon:'🤝',name:'NASSCOM Future Skills',type:'Government Skilling Initiative',desc:'Free and subsidized courses for Indian youth in digital skills — AI, cloud, cybersecurity. NASSCOM certification recognized by IT companies.',tags:['Government','Free','Tech']},
+  {icon:'🎓',name:'IIT & IIM Alumni Networks',type:'Mentorship',desc:'Many IIT/IIM alumni volunteer as mentors on platforms like ADPList and iMentor India. Free 1-on-1 mentorship sessions available.',tags:['Mentorship','Career','Free']},
+  {icon:'🌟',name:'ADPList India',type:'Free Mentorship Platform',desc:'Connect with thousands of verified mentors for free 1-on-1 sessions. Mentors from Google, Microsoft, Zepto, Swiggy and top startups available.',tags:['Mentorship','Free','All Skills']},
+  {icon:'📱',name:'Discord Servers',type:'Real-Time Community',desc:'Indian Developer Community, Design India, and hundreds of skill-specific Discord servers with live help, resources and job postings.',tags:['Tech','Design','Real-Time']},
+  {icon:'🏅',name:'Google Developer Groups',type:'Local Tech Community',desc:'Free local meetups in 50+ Indian cities. Workshops, talks and networking events. GDG membership is free and open to all.',tags:['Tech','Google','Free']},
+  {icon:'💡',name:'Startup India Hub',type:'Entrepreneur Community',desc:'Free events, mentorship and incubator connections from the Government of India. Great for student entrepreneurs with startup ideas.',tags:['Entrepreneurship','Government','Free']},
+  {icon:'📚',name:'IndiaBioscience & Scientific Communities',type:'Science Community',desc:'For students interested in biotech, life sciences and research — free webinars, fellowship listings and mentor connections.',tags:['Science','Research','Free']},
+];
+
+// ===================== BUILD MARQUEE =====================
+const marqueeItems = ['Web Dev','Python','Data Science','UI/UX','Cybersecurity','Video Editing','Machine Learning','Digital Marketing','Graphic Design','Freelancing','Android Dev','Cloud Computing','SQL','Photography','Content Writing','Japanese','German','Public Speaking','Music Production','Yoga & Fitness','E-Commerce','DevOps','Stock Market','English','Online Teaching'];
+const mTrack = document.getElementById('marqueeTrack');
+[...marqueeItems,...marqueeItems].forEach(item=>{
+  const d=document.createElement('div');d.className='marquee-item';
+  d.innerHTML=`<span class="marquee-dot">✦</span>${item}`;
+  mTrack.appendChild(d);
+});
+
+// ===================== RENDER SKILLS =====================
+const cats=['all','tech','creative','business','language','health','education'];
+const catLabels={all:'All',tech:'Tech',creative:'Creative',business:'Business',language:'Languages',health:'Health',education:'Education'};
+const filterBar=document.getElementById('filterBar');
+cats.forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.className='fbtn'+(i===0?' active':'');
+  b.textContent=catLabels[c];
+  b.onclick=function(){filterSkills(c,this);};
+  filterBar.appendChild(b);
+});
+
+function renderSkills(filter='all'){
+  const grid=document.getElementById('skillsGrid');
+  grid.innerHTML='';
+  const filtered=filter==='all'?skills:skills.filter(s=>s.cat===filter);
+  document.getElementById('skillCount').textContent=filtered.length+' skills shown';
+  filtered.forEach(s=>{
+    const card=document.createElement('div');
+    card.className='skill-card';
+    const prosHTML=s.pros.map(p=>`<div class="pc-item">${p}</div>`).join('');
+    const consHTML=s.cons.map(c=>`<div class="pc-item">${c}</div>`).join('');
+    const stepsHTML=s.steps.map((st,i)=>`<div class="sc-step"><div class="step-n">${i+1}</div>${st}</div>`).join('');
+    const resHTML=s.resources.map(r=>`<span class="sc-res ${r.f?'free':''}">${r.n}${r.f?' ✓':''}</span>`).join('');
+    const jobsHTML=s.jobs.map(j=>`<span class="sc-job">${j}</span>`).join('');
+    const salRange=s.salary.fresher[1]>0?`₹${s.salary.fresher[0]}L–₹${s.salary.junior[1]}L/yr`:'Varies';
+    card.innerHTML=`
+      <div class="sc-top"><span class="sc-icon">${s.icon}</span><span class="sc-demand ${s.demand}">${s.demandText}</span></div>
+      <div class="sc-cat">${catLabels[s.cat]}</div>
+      <div class="sc-name">${s.name}</div>
+      <div class="sc-desc">${s.desc}</div>
+      <div class="sc-meta">
+        <div class="sc-meta-item">⏱ <b>${s.time>0?Math.round(s.time/30)+' months':'Variable'}</b></div>
+        <div class="sc-meta-item">💰 <b>${salRange}</b></div>
+        <div class="sc-meta-item">✅ <b style="color:#00c878">100% Free to Learn</b></div>
+      </div>
+      <div class="sc-section-title">Learning Roadmap</div>
+      <div class="sc-steps">${stepsHTML}</div>
+      <div class="sc-section-title">Where & How to Learn</div>
+      <div class="sc-desc" style="font-size:0.76rem;margin-top:0.3rem;">${s.where}</div>
+      <div class="sc-section-title">Job Roles You Can Get</div>
+      <div class="sc-jobs">${jobsHTML}</div>
+      <div class="sc-section-title">Pros & Cons</div>
+      <div class="pros-cons">
+        <div class="pros-box"><div class="pc-label">Pros</div>${prosHTML}</div>
+        <div class="cons-box"><div class="pc-label">Cons</div>${consHTML}</div>
+      </div>
+      <div class="sc-section-title">Best Free Resources</div>
+      <div class="sc-resources">${resHTML}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderSkills();
+function filterSkills(f,btn){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderSkills(f);}
+
+// ===================== POPULATE SELECTS =====================
+function populateSelects(){
+  const skillNames=skills.filter(s=>s.salary.fresher[1]>0);
+  ['calcSkill','timeSkill','cmpA','cmpB'].forEach(id=>{
+    const sel=document.getElementById(id);
+    if(!sel)return;
+    skillNames.forEach((s,i)=>{
+      const o=document.createElement('option');
+      o.value=i;o.textContent=s.name;
+      sel.appendChild(o);
+    });
+  });
+}
+populateSelects();
+const earnableSkills=skills.filter(s=>s.salary.fresher[1]>0);
+
+// ===================== SALARY CALCULATOR =====================
+function calcSalary(){
+  const skillIdx=parseInt(document.getElementById('calcSkill').value);
+  const exp=document.getElementById('calcExp').value;
+  const type=document.getElementById('calcType').value;
+  const city=document.getElementById('calcCity').value;
+  const s=earnableSkills[skillIdx];
+  const cityMult={metro:1,tier2:0.82,tier3:0.65};
+  const cm=cityMult[city];
+  let jobRange=s.salary[exp];
+  let freRange=s.freelance[exp];
+  const jLow=Math.round(jobRange[0]*cm*10)/10;
+  const jHigh=Math.round(jobRange[1]*cm*10)/10;
+  const fLow=Math.round(freRange[0]*cm*10)/10;
+  const fHigh=Math.round(freRange[1]*cm*10)/10;
+  const expLabels={fresher:'Fresher (0–1 yr)',junior:'Junior (1–3 yrs)',mid:'Mid-Level (3–5 yrs)',senior:'Senior (5+ yrs)'};
+  const cityLabels={metro:'Metro City',tier2:'Tier 2 City',tier3:'Tier 3 / Remote'};
+  let html='';
+  if(type==='job'||type==='both'){
+    html+=`<div style="margin-bottom:0.6rem;"><div class="cr-range">₹${jLow}L – ₹${jHigh}L/year</div><div style="font-size:0.72rem;color:var(--muted)">Full-time job salary in ${cityLabels[city]} as ${expLabels[exp]}</div></div>`;
+    html+=`<div class="cr-breakdown"><div class="cr-item"><strong>₹${Math.round(jLow/12*10)/10}L</strong><span>Per Month (Min)</span></div><div class="cr-item"><strong>₹${Math.round(jHigh/12*10)/10}L</strong><span>Per Month (Max)</span></div><div class="cr-item"><strong>${exp==='fresher'?'3–6 mo':'Now'}</strong><span>Time to Get There</span></div></div>`;
+  }
+  if(type==='freelance'||type==='both'){
+    html+=`<div style="margin-top:1rem;"><div class="cr-range" style="color:#ffa500">₹${fLow}L – ₹${fHigh}L/year freelancing</div><div style="font-size:0.72rem;color:var(--muted)">Freelance income estimate — varies highly based on clients and effort</div></div>`;
+  }
+  html+=`<div style="margin-top:0.8rem;font-size:0.72rem;color:var(--muted);">⚠ Estimates based on Indian job market data. Actual salaries vary by company, location and performance.</div>`;
+  const res=document.getElementById('calcResult');
+  res.innerHTML=html;
+  res.classList.add('show');
+}
+
+// ===================== TIME CALCULATOR =====================
+function calcTime(){
+  const skillIdx=parseInt(document.getElementById('timeSkill').value);
+  const hours=parseFloat(document.getElementById('timeHours').value);
+  const s=earnableSkills[skillIdx];
+  const totalHours=s.time;
+  const daysNeeded=Math.ceil(totalHours/hours);
+  const weeksNeeded=Math.ceil(daysNeeded/7);
+  const monthsNeeded=Math.ceil(daysNeeded/30);
+  const today=new Date();
+  const finishDate=new Date(today.getTime()+daysNeeded*24*60*60*1000);
+  const finishStr=finishDate.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const milestones=[
+    {pct:25,label:'Basics complete — can build simple projects'},
+    {pct:50,label:'Intermediate level — can start applying for internships'},
+    {pct:75,label:'Job-ready — strong enough for entry level roles'},
+    {pct:100,label:'Fully skilled — ready to work professionally'},
+  ];
+  let html=`<div class="time-finish">Done by ${finishStr}</div>`;
+  html+=`<div style="color:var(--muted);font-size:0.8rem;margin-top:0.3rem;">${totalHours} total hours ÷ ${hours} hrs/day = ${daysNeeded} days (${monthsNeeded} months)</div>`;
+  milestones.forEach(m=>{
+    const d=Math.ceil(daysNeeded*(m.pct/100));
+    const dt=new Date(today.getTime()+d*24*60*60*1000);
+    const dtStr=dt.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+    html+=`<div class="time-bar-wrap">
+      <div class="time-bar-label"><span style="color:var(--white);font-weight:600">${m.pct}% — ${m.label}</span><span>${dtStr}</span></div>
+      <div class="time-bar"><div class="time-bar-fill" style="width:${m.pct}%"></div></div>
+    </div>`;
+  });
+  html+=`<div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;">⚠ Estimates assume focused, consistent study. Actual time varies by background and learning style.</div>`;
+  const res=document.getElementById('timeResult');
+  res.innerHTML=html;
+  res.classList.add('show');
+}
+
+// ===================== SKILL COMPARISON =====================
+function compareSkills(){
+  const a=earnableSkills[parseInt(document.getElementById('cmpA').value)];
+  const b=earnableSkills[parseInt(document.getElementById('cmpB').value)];
+  const table=document.getElementById('compareTable');
+  const rows=[
+    ['Category',catLabels[a.cat],catLabels[b.cat]],
+    ['Demand',a.demandText,b.demandText],
+    ['Time to Learn',a.time>0?Math.round(a.time/30)+' months':'Variable',b.time>0?Math.round(b.time/30)+' months':'Variable'],
+    ['Fresher Salary',a.salary.fresher[1]>0?`₹${a.salary.fresher[0]}L–₹${a.salary.fresher[1]}L/yr`:'Varies',b.salary.fresher[1]>0?`₹${b.salary.fresher[0]}L–₹${b.salary.fresher[1]}L/yr`:'Varies'],
+    ['Senior Salary',a.salary.senior[1]>0?`₹${a.salary.senior[0]}L–₹${a.salary.senior[1]}L/yr`:'Varies',b.salary.senior[1]>0?`₹${b.salary.senior[0]}L–₹${b.salary.senior[1]}L/yr`:'Varies'],
+    ['Freelance Potential',a.freelance.junior[1]>0?`₹${a.freelance.junior[0]}L–₹${a.freelance.mid[1]}L/yr`:'Low',b.freelance.junior[1]>0?`₹${b.freelance.junior[0]}L–₹${b.freelance.mid[1]}L/yr`:'Low'],
+    ['Job Roles',a.jobs.slice(0,3).join(', '),b.jobs.slice(0,3).join(', ')],
+    ['Top Pro',a.pros[0],b.pros[0]],
+    ['Top Con',a.cons[0],b.cons[0]],
+  ];
+  let html=`<div class="ct-col"><div class="ct-header">${a.icon} ${a.name}</div>`;
+  rows.forEach(r=>{html+=`<div class="ct-row"><div class="ct-label">${r[0]}</div>${r[1]}</div>`;});
+  html+=`</div><div class="ct-col"><div class="ct-header">${b.icon} ${b.name}</div>`;
+  rows.forEach(r=>{html+=`<div class="ct-row"><div class="ct-label">${r[0]}</div>${r[2]}</div>`;});
+  html+=`</div>`;
+  table.innerHTML=html;
+  table.classList.add('show');
+}
+
+// ===================== MENTORS =====================
+const mGrid=document.getElementById('mentorsGrid');
+mentors.forEach(m=>{
+  const card=document.createElement('div');
+  card.className='mentor-card';
+  card.innerHTML=`<div class="mentor-platform">${m.icon}</div><div class="mentor-name">${m.name}</div><div class="mentor-type">${m.type}</div><div class="mentor-desc">${m.desc}</div><div class="mentor-tags">${m.tags.map(t=>`<span class="mentor-tag">${t}</span>`).join('')}</div>`;
+  mGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
